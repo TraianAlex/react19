@@ -112,6 +112,7 @@ const React19FeaturesApp = lazy(() => import('./docs/react19-features/React19Fea
 const AppCards = lazy(() => import('./apps/cards/AppCards'));
 const Cards2 = lazy(() => import('./pocs/cards2/AppCards'));
 const DocsLayout = lazy(() => import('./docs/DocsLayout'));
+const SubmitFormsApp = lazy(() => import('./docs/submit-forms/SubmitFormsApp'));
 const ReactBestPracticesLayout = lazy(
   () => import('./docs/react-best-practices/ReactBestPracticesLayout'),
 );
@@ -409,6 +410,7 @@ const router = createBrowserRouter(
       <Route path='cards2' element={<Cards2 />} />
       <Route path='docs' element={<DocsLayout />}>
         <Route path='react19-features' element={<React19FeaturesApp />} />
+        <Route path='submit-forms' element={<SubmitFormsApp />} />
         <Route path='react-best-practices' element={<ReactBestPracticesLayout />}>
           <Route index element={<ReactBestPracticesIndex />} />
           <Route path='overview' element={<ReactBestPracticesIndex />} />

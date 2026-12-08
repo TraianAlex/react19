@@ -45,6 +45,14 @@ const DocsLayout = () => {
               >
                 Front-end Best Practices
               </Link>
+              <Link
+                to='submit-forms'
+                className={`btn btn-sm ${
+                  isActive('submit-forms') ? 'btn-primary' : 'btn-outline-primary'
+                }`}
+              >
+                Submit forms
+              </Link>
             </div>
           </nav>
         </div>
