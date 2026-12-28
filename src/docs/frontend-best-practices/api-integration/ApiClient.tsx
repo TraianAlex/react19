@@ -62,7 +62,7 @@ class ApiClient {
   }
 }
 
-const api = new ApiClient(process.env.REACT_APP_API_URL);
+const api = new ApiClient(import.meta.env.VITE_API_URL);
 
 // Note: In the actual implementation, we use HttpClient 
 // to avoid naming conflict with the component`}</code>

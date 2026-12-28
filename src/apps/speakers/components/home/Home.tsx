@@ -15,7 +15,7 @@ export default function Home() {
     async function getDataAsync() {
       try {
         setLoading(true);
-        const response = await fetch('http://localhost:4000/api/speakers');
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/api/speakers`);
         const results = await response.json();
         setSpeakers(results);
       } finally {

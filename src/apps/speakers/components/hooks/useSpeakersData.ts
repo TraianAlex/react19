@@ -1,7 +1,7 @@
 import useGeneralizedCrudMethods from '../../../../hooks/useGeneralizedCrudMethods';
 
 function useSpeakersData() {
-  const url = 'http://localhost:4000/api/speakers';
+  const url = `${import.meta.env.VITE_API_URL}/api/speakers`;
   const errorNotificationFn = (error: any) => {
     console.log('Error From useSpeakersData', error);
   };

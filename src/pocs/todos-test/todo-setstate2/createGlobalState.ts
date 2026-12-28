@@ -44,7 +44,7 @@ export const createGlobalState = <State extends object>(
     stateKey: StateKey,
     update: SetStateAction<State[StateKey]>
   ) => {
-    if (process.env.NODE_ENV !== 'production') {
+    if (!import.meta.env.PROD) {
       validateStateKey(keys, stateKey as string);
     }
     useStore.setState(
@@ -56,7 +56,7 @@ export const createGlobalState = <State extends object>(
   };
 
   const useGlobalState = <StateKey extends StateKeys>(stateKey: StateKey) => {
-    if (process.env.NODE_ENV !== 'production') {
+    if (!import.meta.env.PROD) {
       validateStateKey(keys, stateKey as string);
     }
     const selector = useCallback((state: State) => state[stateKey], [stateKey]);
@@ -69,7 +69,7 @@ export const createGlobalState = <State extends object>(
   };
 
   const getGlobalState = <StateKey extends StateKeys>(stateKey: StateKey) => {
-    if (process.env.NODE_ENV !== 'production') {
+    if (!import.meta.env.PROD) {
       validateStateKey(keys, stateKey as string);
     }
     return useStore.getState()[stateKey];

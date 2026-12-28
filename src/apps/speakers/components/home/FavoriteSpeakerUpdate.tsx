@@ -12,7 +12,7 @@ export default function FavoriteSpeakerUpdate({
     callback: (data: any) => void
   ) {
     try {
-      const response = await fetch(`http://localhost:4000/api/speakers/${speaker.id}`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/speakers/${speaker.id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

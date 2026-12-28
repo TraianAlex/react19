@@ -1,7 +1,7 @@
 import useGeneralizedCrudMethods from '../../../../hooks/useGeneralizedCrudMethods';
 
 const useTodosData = () => {
-  const url = 'http://localhost:4000/api/todos';
+  const url = `${import.meta.env.VITE_API_URL}/api/todos`;
 
   const errorNotificationFn = (error: any) => {
     console.log('Error From useTodosData', error);
