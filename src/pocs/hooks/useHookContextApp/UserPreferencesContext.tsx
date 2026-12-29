@@ -20,6 +20,9 @@ export const defaultPreferences: UserPreferences = {
  * This context holds user preferences that can be accessed conditionally
  * using React 19's use() hook (EXAMPLE 5)
  */
-export const UserPreferencesContext = createContext<UserPreferences | null>(
-  null
+export const UserPreferencesContext = createContext<{ preferences: UserPreferences, setPreferences: (preferences: UserPreferences) => void }>(
+  {
+    preferences: defaultPreferences,
+    setPreferences: () => {},
+  }
 );

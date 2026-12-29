@@ -29,7 +29,7 @@ export default function ContextApp() {
     useState<UserPreferences>(defaultPreferences);
 
   return (
-    <UserPreferencesContext.Provider value={preferences}>
+    <UserPreferencesContext.Provider value={{ preferences, setPreferences }}>
       <div className='container-fluid mt-4' style={{ maxWidth: '1200px' }}>
         <header className='text-center mb-4 pb-3 border-bottom'>
           <h1 className='display-4 mb-2'>⚙️ Context App</h1>

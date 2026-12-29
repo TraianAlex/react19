@@ -11,7 +11,7 @@ import {
  * Uses traditional useContext for setting values
  */
 export default function PreferencesSettings() {
-  const preferences = useContext(UserPreferencesContext);
+  const { preferences, setPreferences } = useContext(UserPreferencesContext);
   const [localPrefs, setLocalPrefs] = useState<UserPreferences>(
     preferences || {
       theme: 'light',
@@ -22,8 +22,9 @@ export default function PreferencesSettings() {
   );
 
   // In a real app, this would update the context provider's state
-  const handleChange = (key: keyof UserPreferences, value: any) => {
+  const handleChange = (key: keyof UserPreferences, value: string | boolean) => {
     setLocalPrefs((prev) => ({ ...prev, [key]: value }));
+    setPreferences({ ...preferences, [key]: value });
   };
 
   return (

@@ -42,7 +42,7 @@ export default function ConditionalPreferences() {
 function PreferencesContent() {
   // ✅ This works with use() - can be called conditionally
   // Try uncommenting the useContext version below to see the error
-  const preferences = use(UserPreferencesContext);
+  const { preferences } = use(UserPreferencesContext);
 
   // ❌ This wouldn't work if we tried to call it conditionally:
   // const preferences = someCondition ? useContext(UserPreferencesContext) : null;
