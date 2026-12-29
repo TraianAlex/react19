@@ -40,18 +40,6 @@ const TodosLayout = () => {
                   Todo 2
                 </Link>
               </li>
-              <li
-                className={`list-group-item ${
-                  isActive('todos/todo3') ? 'active' : ''
-                }`}
-              >
-                <Link
-                  to='todo3'
-                  className={isActive('todos/todo3') ? 'text-white' : ''}
-                >
-                  Todo 3
-                </Link>
-              </li>
             </ul>
           </div>
         </div>
