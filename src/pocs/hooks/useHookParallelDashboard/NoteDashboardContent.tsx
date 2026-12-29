@@ -52,24 +52,17 @@ export default function NoteDashboardContent({ noteId }: NoteDashboardProps) {
     return statsPromiseCache.get(noteId)!;
   }, [noteId]);
 
+  const relatedNotesPromise = useMemo(() => {
+    if (!relatedNotesPromiseCache.has(noteId)) {
+      relatedNotesPromiseCache.set(noteId, fetchRelatedNotes(noteId));
+    }
+    return relatedNotesPromiseCache.get(noteId)!;
+  }, [noteId]);
+
   // ✅ All these use() calls unwrap promises that are fetching in parallel
-  // Note, comments, and stats all fetch simultaneously!
   const note = use(notePromise);
   const comments = use(commentsPromise);
   const stats = use(statsPromise);
-
-  // Related notes needs the note's category, so it's created after note resolves
-  // This is still efficient as the first 3 requests are parallel
-  const relatedNotesKey = `${noteId}-${note.category}`;
-  const relatedNotesPromise = useMemo(() => {
-    if (!relatedNotesPromiseCache.has(relatedNotesKey)) {
-      relatedNotesPromiseCache.set(
-        relatedNotesKey,
-        fetchRelatedNotes(noteId, note.category)
-      );
-    }
-    return relatedNotesPromiseCache.get(relatedNotesKey)!;
-  }, [noteId, note.category, relatedNotesKey]);
   const relatedNotes = use(relatedNotesPromise);
 
   return (
@@ -206,8 +199,8 @@ function NoteDashboardWaterfall({ noteId }: NoteDashboardProps) {
   const stats = use(useMemo(() => fetchNoteStats(note.id), [note.id]));
   const relatedNotes = use(
     useMemo(
-      () => fetchRelatedNotes(note.id, note.category),
-      [note.id, note.category]
+      () => fetchRelatedNotes(note.id),
+      [note.id]
     )
   );
 

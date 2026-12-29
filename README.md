@@ -17,7 +17,10 @@ https://traianalex.netlify.app
 
 Endpoints migrated off json-server use `VITE_CF_API_URL` (`https://my-server.traian.workers.dev`) with the same `/api/*` paths. `VITE_API_URL` still points at json-server for the remaining demos. `.env.production` provides `VITE_CF_API_URL` for production builds.
 
-Migrated: `src/pocs/hooks/useHookNotesApp/notesApi.ts` (`/api/notes`, `/api/notes/:id`).
+Migrated:
+
+- `src/pocs/hooks/useHookNotesApp/notesApi.ts` (`/api/notes`, `/api/notes/:id`)
+- `src/pocs/hooks/useHookParallelDashboard/noteDashboardApi.ts` (`/api/notes/:id`, `/api/notes/:id/comments`, `/api/notes/:id/stats`, `/api/notes/:id/related`)
 
 ## Reqres proxy (auth POC)
 

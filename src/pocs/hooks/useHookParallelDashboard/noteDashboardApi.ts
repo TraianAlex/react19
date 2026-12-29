@@ -32,7 +32,7 @@ export interface RelatedNote {
   category: string;
 }
 
-const API_BASE_URL = `${import.meta.env.VITE_API_URL}/api`;
+const API_BASE_URL = `${import.meta.env.VITE_CF_API_URL}/api`;
 
 /**
  * Fetch a single note by ID
@@ -68,33 +68,14 @@ export async function fetchNoteStats(noteId: string): Promise<NoteStats> {
   if (!response.ok) {
     throw new Error(`Failed to fetch stats for note ${noteId}`);
   }
-  const data = await response.json();
-  // json-server returns an array when querying with ?noteId=, get first item
-  if (Array.isArray(data)) {
-    if (data.length === 0) {
-      // Return default stats if none found
-      return {
-        noteId,
-        views: 0,
-        likes: 0,
-        shares: 0,
-      };
-    }
-    return data[0];
-  }
-  return data;
+  return response.json();
 }
 
 /**
- * Fetch related notes (same category)
+ * Fetch related notes for a note
  */
-export async function fetchRelatedNotes(
-  noteId: string,
-  category: string
-): Promise<RelatedNote[]> {
-  const response = await fetch(
-    `${API_BASE_URL}/notes?category=${category}&exclude=${noteId}&_limit=4`
-  );
+export async function fetchRelatedNotes(noteId: string): Promise<RelatedNote[]> {
+  const response = await fetch(`${API_BASE_URL}/notes/${noteId}/related`);
   if (!response.ok) {
     throw new Error(`Failed to fetch related notes`);
   }
