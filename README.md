@@ -23,6 +23,7 @@ Migrated:
 - `src/pocs/hooks/useHookParallelDashboard/noteDashboardApi.ts` (`/api/notes/:id`, `/api/notes/:id/comments`, `/api/notes/:id/stats`, `/api/notes/:id/related`)
 - `src/pocs/hooks/useHookProgressiveApp/noteApi.ts` (`/api/notes/:id`, `/api/notes/:id/comments`, `/api/notes/:id/related`)
 - `src/apps/todos/todo1/hooks/useTodosData.ts` (`/api/todos`)
+- Speakers app (`/api/speakers`): `useSpeakersData.ts`, `Home.tsx`, `FavoriteSpeakerUpdate.tsx`, `SpeakerList.tsx`
 
 ## Reqres proxy (auth POC)
 

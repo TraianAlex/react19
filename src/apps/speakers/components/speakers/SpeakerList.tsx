@@ -33,7 +33,7 @@ function List({ state, dispatch }: { state: any; dispatch: any }) {
     });
     async function updateAsync(rec: any) {
       setUpdatingId(rec.id);
-      await axios.put(`${import.meta.env.VITE_API_URL}/api/speakers/${rec.id}`, speakerRecUpdated);
+      await axios.put(`${import.meta.env.VITE_CF_API_URL}/api/speakers/${rec.id}`, speakerRecUpdated);
       setUpdatingId(0);
     }
     updateAsync(speakerRecUpdated);
@@ -142,7 +142,7 @@ const SpeakerList = () => {
       dispatch({
         type: 'setLoadingStatus',
       });
-      const results = await axios.get('http://localhost:4000/api/speakers');
+      const results = await axios.get(`${import.meta.env.VITE_CF_API_URL}/api/speakers`);
       dispatch({
         type: 'speakersLoaded',
         speakers: results.data,
