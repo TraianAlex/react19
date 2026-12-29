@@ -54,38 +54,9 @@ function NotesListContent() {
 
 ## Setup Instructions
 
-1. **Start json-server** (if using local API):
+1. **Set the API URL**: `notesApi.ts` fetches from `${VITE_CF_API_URL}/api/notes`, served by the `my-server` Cloudflare Worker.
 
-   ```bash
-   json-server --watch db.json --port 4000 --routes routes.json
-   ```
-
-2. **Add notes to db.json**:
-
-   ```json
-   {
-     "notes": [
-       {
-         "id": "1",
-         "title": "My First Note",
-         "content": "This is the content of my first note...",
-         "createdAt": "2024-01-15T10:00:00Z",
-         "category": "Personal"
-       }
-     ]
-   }
-   ```
-
-3. **Add route to routes.json** (if using json-server):
-
-   ```json
-   {
-     "/api/notes": "/notes",
-     "/api/notes/:id": "/notes/:id"
-   }
-   ```
-
-4. **Import and use the component**:
+2. **Import and use the component**:
 
    ```typescript
    import NotesApp from './pocs/hooks/useHookNotesApp/NotesApp';

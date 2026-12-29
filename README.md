@@ -13,6 +13,12 @@ json-server --watch db.json --port 4000 --routes routes.json
 netlify connects with your local json-server
 https://traianalex.netlify.app
 
+## Cloudflare API (my-server)
+
+Endpoints migrated off json-server use `VITE_CF_API_URL` (`https://my-server.traian.workers.dev`) with the same `/api/*` paths. `VITE_API_URL` still points at json-server for the remaining demos. `.env.production` provides `VITE_CF_API_URL` for production builds.
+
+Migrated: `src/pocs/hooks/useHookNotesApp/notesApi.ts` (`/api/notes`, `/api/notes/:id`).
+
 ## Reqres proxy (auth POC)
 
 API and avatar URLs use `/reqres/*` (same origin). Proxied to `https://reqres.in` via:
