@@ -21,6 +21,7 @@ Migrated:
 
 - `src/pocs/hooks/useHookNotesApp/notesApi.ts` (`/api/notes`, `/api/notes/:id`)
 - `src/pocs/hooks/useHookParallelDashboard/noteDashboardApi.ts` (`/api/notes/:id`, `/api/notes/:id/comments`, `/api/notes/:id/stats`, `/api/notes/:id/related`)
+- `src/pocs/hooks/useHookProgressiveApp/noteApi.ts` (`/api/notes/:id`, `/api/notes/:id/comments`, `/api/notes/:id/related`)
 
 ## Reqres proxy (auth POC)
 

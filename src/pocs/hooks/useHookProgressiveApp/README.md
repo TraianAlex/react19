@@ -86,53 +86,11 @@ This provides a better user experience than waiting for everything to load.
    <Route path='progressive-note/:noteId' element={<ProgressiveNoteApp />} />
    ```
 
-2. **Ensure json-server is running** with notes data:
+2. **Set the API URL**: `noteApi.ts` fetches from `VITE_CF_API_URL`:
 
-   ```bash
-   json-server --watch db.json --port 4000 --routes routes.json
-   ```
-
-3. **Add mock data to db.json** (if needed):
-
-   ```json
-   {
-     "notes": [
-       {
-         "id": "1",
-         "title": "My First Note",
-         "content": "Content here...",
-         "author": "John Doe",
-         "category": "Personal",
-         "createdAt": "2024-01-15T10:00:00Z"
-       }
-     ],
-     "comments": [
-       {
-         "id": "1",
-         "noteId": "1",
-         "text": "Great note!",
-         "author": "Jane Smith",
-         "createdAt": "2024-01-16T10:00:00Z"
-       }
-     ],
-     "related": [
-       {
-         "id": "2",
-         "title": "Related Note",
-         "category": "Personal"
-       }
-     ]
-   }
-   ```
-
-4. **Add routes to routes.json**:
-   ```json
-   {
-     "/api/notes/:id": "/notes/:id",
-     "/api/notes/:id/comments": "/comments?noteId=:id",
-     "/api/notes/:id/related": "/related?noteId=:id"
-   }
-   ```
+   - `/api/notes/:id`
+   - `/api/notes/:id/comments`
+   - `/api/notes/:id/related`
 
 ## Key Learning Points
 

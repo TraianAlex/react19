@@ -26,7 +26,7 @@ export interface RelatedNote {
   category: string;
 }
 
-const API_BASE_URL = `${import.meta.env.VITE_API_URL}/api`;
+const API_BASE_URL = `${import.meta.env.VITE_CF_API_URL}/api`;
 
 /**
  * Fetch a single note by ID
