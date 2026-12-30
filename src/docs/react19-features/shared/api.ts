@@ -1,6 +1,6 @@
 export const API_ENDPOINTS = {
   jsonPlaceholder: 'https://jsonplaceholder.typicode.com',
-  localServer: import.meta.env.VITE_API_URL,
+  localServer: `${import.meta.env.VITE_CF_API_URL}/api`,
 };
 
 export const delay = (ms: number) =>
